@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0d12">
+  <meta name="description" content="Apoie KronosFXGamer com Pix e deixe sua mensagem para a live.">
+  <title>KronosFXGamer • Pix</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0b0d12;
+      --card: #141824;
+      --line: #232a3d;
+      --txt: #eef1f8;
+      --mut: #8b94ad;
+      --acc: #2ee6a6;
+      --cyan: #20c7e6;
+      --danger: #ff6b86;
+    }
+    * { box-sizing: border-box; }
+    body {
+      min-height: 100vh;
+      margin: 0;
+      padding: 28px 16px;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      color: var(--txt);
+      background: radial-gradient(900px 500px at 80% -10%, #2b1d6b55, transparent),
+                  radial-gradient(700px 400px at 0% 0%, #0f6b4c44, transparent), var(--bg);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    }
+    button, input, textarea { font: inherit; }
+    .wrap { width: 100%; max-width: 460px; }
+    header { margin: 0 0 22px; text-align: center; }
+    .banner {
+      min-height: 150px;
+      aspect-ratio: 16 / 9;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: linear-gradient(135deg, #102d2b, #21164a 55%, #121827);
+      box-shadow: 0 10px 40px #0008;
+    }
+    .banner span {
+      color: #ffffff12;
+      font-size: clamp(48px, 16vw, 82px);
+      font-weight: 900;
+      letter-spacing: -.08em;
+      user-select: none;
+    }
+    .avatar {
+      width: 96px;
+      height: 96px;
+      display: grid;
+      place-items: center;
+      margin: -48px auto 12px;
+      position: relative;
+      border: 3px solid var(--acc);
+      border-radius: 50%;
+      background: #10151e;
+      box-shadow: 0 0 0 4px var(--bg);
+      color: var(--acc);
+      font-size: 30px;
+      font-weight: 800;
+    }
+    h1 { margin: 0; font-size: 24px; }
+    .sub { margin: 6px 0 0; color: var(--mut); font-size: 14px; }
+    .live {
+      display: inline-block;
+      margin-top: 10px;
+      padding: 4px 10px;
+      border-radius: 99px;
+      background: #ff3b5c22;
+      color: #ff6b86;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .5px;
+    }
+    .card {
+      padding: 20px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: var(--card);
+    }
+    label { display: block; margin: 14px 0 6px; color: var(--mut); font-size: 13px; }
+    input, textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      outline: none;
+      background: #0e121b;
+      color: var(--txt);
+      font-size: 16px;
+    }
+    input:focus, textarea:focus { border-color: var(--acc); }
+    textarea { height: 76px; resize: vertical; }
+    .chips { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+    .chip {
+      padding: 11px 0;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: #0e121b;
+      color: var(--txt);
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .chip:hover, .chip:focus-visible { border-color: var(--acc); }
+    .chip.on { border-color: var(--acc); background: var(--acc); color: #04120d; }
+    .btn {
+      width: 100%;
+      margin-top: 18px;
+      padding: 14px;
+      border: 0;
+      border-radius: 12px;
+      background: linear-gradient(90deg, var(--acc), var(--cyan));
+      color: #04120d;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn:hover { filter: brightness(1.06); }
+    .btn:focus-visible, input:focus-visible, textarea:focus-visible { outline: 2px solid white; outline-offset: 2px; }
+    .btn.sec { margin-top: 10px; border: 1px solid var(--line); background: #0e121b; color: var(--txt); }
+    #pay { display: none; text-align: center; }
+    #qr { display: inline-block; margin: 10px 0 12px; padding: 14px; border-radius: 14px; background: white; }
+    #qr img { display: block; width: min(230px, 65vw); height: min(230px, 65vw); }
+    .total { color: var(--acc); font-size: 26px; font-weight: 800; }
+    .code {
+      max-height: 70px;
+      overflow: auto;
+      margin-top: 10px;
+      padding: 10px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: #0e121b;
+      color: var(--mut);
+      font-size: 11px;
+      text-align: left;
+      word-break: break-all;
+    }
+    .note { margin: 16px 0 0; color: var(--mut); font-size: 12px; line-height: 1.5; text-align: center; }
+    .err { display: none; margin-top: 10px; color: var(--danger); font-size: 13px; text-align: center; }
+    @media (prefers-reduced-motion: no-preference) {
+      .card { animation: rise .35s ease-out both; }
+      @keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header>
+      <div class="banner" role="img" aria-label="Arte de KronosFXGamer"><span>KFX</span></div>
+      <div class="avatar" aria-hidden="true">K</div>
+      <h1 id="title">KronosFXGamer</h1>
+      <p class="sub" id="subtitle">Mande seu Pix e apareça na live!</p>
+      <span class="live">● AO VIVO</span>
+    </header>
+
+    <section class="card" id="form" aria-label="Enviar apoio por Pix">
+      <label for="amount">Valor (R$)</label>
+      <div class="chips" id="chips" aria-label="Valores sugeridos"></div>
+      <input id="amount" type="number" inputmode="decimal" min="1" step="0.01" placeholder="Outro valor" aria-label="Outro valor em reais" style="margin-top: 8px">
+
+      <label for="nick">Seu nome / apelido</label>
+      <input id="nick" maxlength="25" autocomplete="nickname" placeholder="Como quer aparecer na live?">
+
+      <label for="msg">Mensagem (opcional)</label>
+      <textarea id="msg" maxlength="120" placeholder="Escreva sua mensagem para a live..."></textarea>
+
+      <button class="btn" id="go" type="button">Gerar Pix</button>
+      <p class="err" id="err" role="alert"></p>
+    </section>
+
+    <section class="card" id="pay" aria-label="Pagamento Pix" aria-live="polite">
+      <p class="sub">Pague com o app do seu banco</p>
+      <div class="total" id="tot"></div>
+      <div id="qr"><img id="qrimg" alt="QR Code Pix"></div>
+      <div class="code" id="code" aria-label="Código Pix copia e cola"></div>
+      <button class="btn" id="copy" type="button">Copiar Pix Copia e Cola</button>
+      <button class="btn sec" id="back" type="button">Fazer outro Pix</button>
+      <p class="err" id="copyerr" role="alert"></p>
+    </section>
+
+    <p class="note">O dinheiro vai direto para a conta do streamer, sem intermediários.<br>Obrigado pelo apoio! 💚</p>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+  <script>
+    const CONFIG = {
+      pixKey: "6c99ee39-89a2-4d57-af76-fe7f13cd0d2f",
+      nome: "Kelvyn Anderson Barbosa",
+      cidade: "SAO PAULO",
+      valores: [5, 10, 20, 50]
+    };
+
+    const $ = (id) => document.getElementById(id);
+    const clean = (value, limit) => value.normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .replace(/[^A-Za-z0-9 .-]/g, "")
+      .toUpperCase().slice(0, limit).trim();
+    const field = (id, value) => id + String(value.length).padStart(2, "0") + value;
+
+    function crc16(value) {
+      let crc = 0xFFFF;
+      for (let i = 0; i < value.length; i++) {
+        crc ^= value.charCodeAt(i) << 8;
+        for (let j = 0; j < 8; j++) {
+          crc = crc & 0x8000 ? (crc << 1) ^ 0x1021 : crc << 1;
+          crc &= 0xFFFF;
+        }
+      }
+      return crc.toString(16).toUpperCase().padStart(4, "0");
+    }
+
+    function pixPayload(amount, info) {
+      let merchant = field("00", "br.gov.bcb.pix") + field("01", CONFIG.pixKey.trim());
+      if (info) merchant += field("02", info);
+      const payload = field("00", "01") + field("01", "11") + field("26", merchant) +
+        field("52", "0000") + field("53", "986") + field("54", amount.toFixed(2)) +
+        field("58", "BR") + field("59", clean(CONFIG.nome, 25) || "RECEBEDOR") +
+        field("60", clean(CONFIG.cidade, 15) || "BRASIL") + field("62", field("05", "***")) + "6304";
+      return payload + crc16(payload);
+    }
+
+    function showError(id, message) {
+      const element = $(id);
+      element.textContent = message;
+      element.style.display = "block";
+    }
+
+    function updateSelected() {
+      const amount = Number.parseFloat($("amount").value);
+      [...$("chips").children].forEach((chip, index) => {
+        const selected = CONFIG.valores[index] === amount;
+        chip.classList.toggle("on", selected);
+        chip.setAttribute("aria-pressed", String(selected));
+      });
+    }
+
+    CONFIG.valores.forEach((value) => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "chip";
+      button.textContent = "R$ " + value;
+      button.setAttribute("aria-pressed", "false");
+      button.addEventListener("click", () => {
+        $("amount").value = value;
+        updateSelected();
+      });
+      $("chips").appendChild(button);
+    });
+    $("amount").addEventListener("input", updateSelected);
+
+    $("go").addEventListener("click", () => {
+      $("err").style.display = "none";
+      const amount = Number.parseFloat($("amount").value);
+      if (!Number.isFinite(amount) || amount < 1) {
+        showError("err", "Informe um valor de pelo menos R$ 1,00.");
+        return;
+      }
+      if (amount > 999999.99) {
+        showError("err", "Informe um valor menor que R$ 1.000.000,00.");
+        return;
+      }
+
+      const nickname = clean($("nick").value, 25);
+      const message = clean($("msg").value, 60);
+      const info = [nickname, message].filter(Boolean).join(": ").slice(0, 60);
+      const code = pixPayload(amount, info);
+      try {
+        const qr = qrcode(0, "M");
+        qr.addData(code);
+        qr.make();
+        $("qrimg").src = qr.createDataURL(8, 0);
+      } catch (error) {
+        showError("err", "Não foi possível gerar o QR Code. Tente novamente.");
+        return;
+      }
+      $("code").textContent = code;
+      $("tot").textContent = "R$ " + amount.toFixed(2).replace(".", ",");
+      $("form").style.display = "none";
+      $("pay").style.display = "block";
+      $("copy").focus();
+    });
+
+    $("copy").addEventListener("click", async () => {
+      $("copyerr").style.display = "none";
+      try {
+        await navigator.clipboard.writeText($("code").textContent);
+        $("copy").textContent = "Copiado! ✔";
+        window.setTimeout(() => { $("copy").textContent = "Copiar Pix Copia e Cola"; }, 2000);
+      } catch (error) {
+        showError("copyerr", "Não foi possível copiar automaticamente. Selecione e copie o código acima.");
+      }
+    });
+
+    $("back").addEventListener("click", () => {
+      $("pay").style.display = "none";
+      $("form").style.display = "block";
+      $("go").focus();
+    });
+  </script>
+</body>
+</html>
